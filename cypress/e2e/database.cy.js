@@ -25,6 +25,26 @@ describe('Funcionalidades do Banco de Dados', () => {
     cy.contains(nomeDoItem).should('be.visible');
   });
 
+  it('Bug 004 - Deve manter os dados persistidos ao navegar por outras abas do menu', () => {
+    const nomeDoItem = 'teste-navegacao';
+
+    cy.contains('button', 'Criar').click();
+    cy.get('input[type="text"]').type(nomeDoItem);
+    cy.contains('button', 'Salvar').click();
+
+    cy.contains(nomeDoItem).should('be.visible');
+
+    cy.get('.p-2 > .flex').click();
+
+    cy.contains('Colmeia Forms').click();
+
+    cy.get('.p-2 > .flex').click();
+
+    cy.contains('Bancos de dados').click();
+
+    cy.contains(nomeDoItem).should('be.visible');
+  });
+
   it('Bug 005 - Deve exibir o item na lista de arquivados após arquivá-lo', () => {
     const nomeDoItem = 'item-para-arquivar';
 
