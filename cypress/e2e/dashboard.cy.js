@@ -14,4 +14,9 @@ describe('Dashboard e Navegação', () => {
 
     cy.get('form, h1, h2').should('exist');
   });
+
+  it('Bug 009 - O botão "Candidato" deve possuir uma ação configurada', () => {
+    cy.contains('Candidato').should('have.attr', 'href');
+  });
+
 });
