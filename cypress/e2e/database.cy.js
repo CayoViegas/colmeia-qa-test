@@ -71,4 +71,18 @@ describe('Funcionalidades do Banco de Dados', () => {
     cy.contains(nomeGigante).should('have.css', 'text-overflow', 'ellipsis');
   });
 
+  it('Bug 007 - Não deve permitir a criação de itens com nomes duplicados', () => {
+    const nomeDuplicado = 'teste-duplicado';
+
+    cy.contains('button', 'Criar').click();
+    cy.get('input[type="text"]').type(nomeDuplicado);
+    cy.contains('button', 'Salvar').click();
+
+    cy.contains('button', 'Criar').click();
+    cy.get('input[type="text"]').type(nomeDuplicado);
+    cy.contains('button', 'Salvar').click();
+
+    cy.contains('já existe').should('be.visible');
+  });
+
 });
