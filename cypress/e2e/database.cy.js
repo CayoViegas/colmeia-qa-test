@@ -25,4 +25,20 @@ describe('Funcionalidades do Banco de Dados', () => {
     cy.contains(nomeDoItem).should('be.visible');
   });
 
+  it('Bug 005 - Deve exibir o item na lista de arquivados após arquivá-lo', () => {
+    const nomeDoItem = 'item-para-arquivar';
+
+    cy.contains('button', 'Criar').click();
+    cy.get('input[type="text"]').type(nomeDoItem);
+    cy.contains('button', 'Salvar').click();
+
+    cy.get('button[title="Arquivar"]').click();
+
+    cy.contains(nomeDoItem).should('not.exist');
+
+    cy.get('.py-1 > :nth-child(1) > .justify-center').click();
+
+    cy.contains(nomeDoItem).should('be.visible');
+  });
+
 });

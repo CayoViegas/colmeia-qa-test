@@ -8,4 +8,14 @@ describe('Fluxo de Autenticação', () => {
     cy.contains('Seu login está incorreto').should('not.exist');
   });
 
+  it('Bug 002 - O link "Esqueceu sua senha?" deve possuir uma rota de destino válida', () => {
+    cy.visit('https://teste-colmeia-qa.colmeia-corp.com/');
+    
+    cy.get('a')
+      .contains('Esqueceu sua senha?')
+      .should('have.attr', 'href')
+      .and('not.include', '#')
+      .and('not.be.empty');
+  });
+
 });
