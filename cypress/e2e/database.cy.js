@@ -61,4 +61,14 @@ describe('Funcionalidades do Banco de Dados', () => {
     cy.contains(nomeDoItem).should('be.visible');
   });
 
+  it('Bug 006 - Deve truncar textos muito longos para evitar a quebra de layout', () => {
+    const nomeGigante = 'a'.repeat(200);
+
+    cy.contains('button', 'Criar').click();
+    cy.get('input[type="text"]').type(nomeGigante);
+    cy.contains('button', 'Salvar').click();
+
+    cy.contains(nomeGigante).should('have.css', 'text-overflow', 'ellipsis');
+  });
+
 });
